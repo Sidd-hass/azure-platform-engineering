@@ -1,0 +1,5 @@
+# Example Terraform variables for bootstrap (Backend Setup)
+# Rename this file to terraform.tfvars and fill in your values.
+
+resource_group_name = "rg-azure-platform-tfstate"
+location            = "Central India"

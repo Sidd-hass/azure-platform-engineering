@@ -35,12 +35,17 @@ crash.*.log
 .terraformrc
 terraform.rc
 
+# Local Cloud CLI caches & credentials
+.azure/
+.aws/
+
 # ==============================================================================
 # Kubernetes & Helm
 # ==============================================================================
-# Local Kubernetes configs
+# Local Kubernetes configs & cluster credentials
 kubeconfig
 *.kubeconfig
+*.kconf
 .kube/
 
 # Helm artifacts
@@ -62,6 +67,8 @@ secrets.yml
 *.pem
 *.key
 *.crt
+*.cer
+*.der
 *.pfx
 *.p12
 *.pub

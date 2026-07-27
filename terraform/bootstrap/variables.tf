@@ -1,4 +1,4 @@
-variable "azurerm_resource_group" {
+variable "resource_group_name" {
   description = "name of the backend resource group"
   type        = string
 
