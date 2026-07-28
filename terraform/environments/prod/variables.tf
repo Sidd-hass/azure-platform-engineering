@@ -58,6 +58,11 @@ variable "aks_system_node_vm_size" {
   description = "VM size for system nodes"
 }
 
+variable "acr_name" {
+  type        = string
+  description = "Name of the Azure Container Registry (alphanumeric only)"
+}
+
 variable "environment" {
   type        = string
   description = "Deployment environment name"

@@ -13,3 +13,8 @@ output "kube_config_raw" {
   value       = azurerm_kubernetes_cluster.this.kube_config_raw
   sensitive   = true
 }
+
+output "principal_id" {
+  description = "Principal ID of the AKS System Assigned Identity"
+  value       = azurerm_kubernetes_cluster.this.identity[0].principal_id
+}

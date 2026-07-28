@@ -58,8 +58,26 @@ variable "aks_system_node_vm_size" {
   description = "VM size for system nodes"
 }
 
+variable "acr_name" {
+  type        = string
+  description = "Name of the Azure Container Registry (alphanumeric only)"
+}
+
 variable "environment" {
   type        = string
   description = "Deployment environment name"
   default     = "dev"
+}
+
+
+variable "acr_sku" {
+  type        = string
+  description = "Azure Container Registry SKU"
+  default     = "Basic"
+}
+
+variable "acr_admin_enabled" {
+  type        = bool
+  description = "Enable admin account"
+  default     = false
 }

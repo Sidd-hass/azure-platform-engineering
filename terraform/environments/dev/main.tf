@@ -55,3 +55,14 @@ module "aks" {
 
   tags = local.tags
 }
+
+module "acr" {
+  source              = "../../modules/acr"
+  acr_name            = var.acr_name
+  resource_group_name = module.resource_group.name
+  location            = var.location
+  sku                 = var.acr_sku
+  admin_enabled       = var.acr_admin_enabled
+  tags                = local.tags
+}
+

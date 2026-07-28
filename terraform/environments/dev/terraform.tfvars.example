@@ -17,4 +17,6 @@ aks_kubernetes_version  = "1.32"
 aks_system_node_count   = 1
 aks_system_node_vm_size = "Standard_B2s"
 
+acr_name = "acrazureplatformdev"
+
 environment = "dev"
