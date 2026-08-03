@@ -57,12 +57,21 @@ module "aks" {
 }
 
 module "acr" {
-  source              = "../../modules/acr"
-  acr_name            = var.acr_name
-  resource_group_name = module.resource_group.name
-  location            = var.location
-  sku                 = var.acr_sku
-  admin_enabled       = var.acr_admin_enabled
-  tags                = local.tags
+  source                     = "../../modules/acr"
+  acr_name                   = var.acr_name
+  resource_group_name        = module.resource_group.name
+  location                   = module.resource_group.location
+  sku                        = var.acr_sku
+  admin_enabled              = var.acr_admin_enabled
+  attach_to_aks_principal_id = module.aks.principal_id
+  tags                       = local.tags
 }
 
+module "key_vault" {
+  source              = "../../modules/keyvault"
+  key_vault_name      = var.key_vault_name
+  resource_group_name = module.resource_group.name
+  location            = module.resource_group.location
+  sku_name            = "standard"
+  tags                = local.tags
+}

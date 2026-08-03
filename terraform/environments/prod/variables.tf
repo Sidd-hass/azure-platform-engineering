@@ -63,8 +63,26 @@ variable "acr_name" {
   description = "Name of the Azure Container Registry (alphanumeric only)"
 }
 
+variable "key_vault_name" {
+  type        = string
+  description = "Name of the Azure Key Vault"
+  default     = "kv-azure-platform-prod"
+}
+
 variable "environment" {
   type        = string
   description = "Deployment environment name"
   default     = "prod"
+}
+
+variable "acr_sku" {
+  type        = string
+  description = "Azure Container Registry SKU"
+  default     = "Standard"
+}
+
+variable "acr_admin_enabled" {
+  type        = bool
+  description = "Enable admin account"
+  default     = false
 }

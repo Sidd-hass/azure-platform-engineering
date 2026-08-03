@@ -57,13 +57,23 @@ module "aks" {
 }
 
 module "acr" {
-  source = "../../modules/acr"
-
-  name                       = var.acr_name
+  source                     = "../../modules/acr"
+  acr_name                   = var.acr_name
   resource_group_name        = module.resource_group.name
   location                   = module.resource_group.location
-  sku                        = "Standard"
+  sku                        = var.acr_sku
+  admin_enabled              = var.acr_admin_enabled
   attach_to_aks_principal_id = module.aks.principal_id
+  tags                       = local.tags
+}
 
-  tags = local.tags
+module "key_vault" {
+  source                    = "../../modules/keyvault"
+  key_vault_name            = var.key_vault_name
+  resource_group_name       = module.resource_group.name
+  location                  = module.resource_group.location
+  sku_name                  = "standard"
+  purge_protection_enabled  = true
+  soft_delete_retention_days = 30
+  tags                      = local.tags
 }

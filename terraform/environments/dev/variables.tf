@@ -63,12 +63,17 @@ variable "acr_name" {
   description = "Name of the Azure Container Registry (alphanumeric only)"
 }
 
+variable "key_vault_name" {
+  type        = string
+  description = "Name of the Azure Key Vault"
+  default     = "kv-azure-platform-dev"
+}
+
 variable "environment" {
   type        = string
   description = "Deployment environment name"
   default     = "dev"
 }
-
 
 variable "acr_sku" {
   type        = string
