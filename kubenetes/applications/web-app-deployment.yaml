@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: platform-web-app
+  namespace: default
+  labels:
+    app: platform-web-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: platform-web-app
+  template:
+    metadata:
+      labels:
+        app: platform-web-app
+    spec:
+      containers:
+        - name: web-app
+          image: mcr.microsoft.com/azuredocs/aci-helloworld:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: platform-web-app-svc
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+  selector:
+    app: platform-web-app

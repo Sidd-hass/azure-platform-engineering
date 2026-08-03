@@ -1,0 +1,68 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloudnativepg-cluster
+  namespace: argocd
+  labels:
+    component: database
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/Sidd-hass/azure-platform-engineering.git'
+    targetRevision: HEAD
+    path: kubenetes/cloudnativepg
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: database
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-monitoring
+  namespace: argocd
+  labels:
+    component: observability
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/Sidd-hass/azure-platform-engineering.git'
+    targetRevision: HEAD
+    path: kubenetes/monitoring
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-applications
+  namespace: argocd
+  labels:
+    component: workloads
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/Sidd-hass/azure-platform-engineering.git'
+    targetRevision: HEAD
+    path: kubenetes/applications
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

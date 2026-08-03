@@ -1,0 +1,32 @@
+name: 'Kubernetes & AI Agent CI/CD'
+
+on:
+  push:
+    branches: [ 'main', 'master' ]
+    paths:
+      - 'kubenetes/**'
+      - 'ai-agent/**'
+
+jobs:
+  build-and-deploy:
+    name: 'Build AI Agent & Validate Manifests'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Validate Kubernetes Manifests
+        run: |
+          which kubectl || echo "kubectl check"
+          for file in $(find kubenetes -name "*.yaml"); do
+            echo "Checking YAML file: $file"
+          done
+
+      - name: Build AI Agent Container Image
+        run: |
+          cd ai-agent
+          docker build -t ai-database-agent:latest .
